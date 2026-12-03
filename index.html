@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="دفترچه تمرین">
+<meta name="theme-color" content="#1b1c1e">
+<meta name="color-scheme" content="dark">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<title>دفترچه تمرین</title>
+<style>
+:root{color-scheme:dark;--bg:#1b1c1e;--ink:#f3f0ea;--mut:#a0a3a8;--ac:#ff7a1a;--pn:#2a2c2f;--ln:#ffffff14;--bd:#ffffff33;--shirt:#e9e6df;--skin:#d9a37a;--hr:#0f0f11;--dc:#ff7a1a;--hi:#1b1c1e}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,"SF Arabic","Geeza Pro",system-ui,sans-serif;font-variant-numeric:tabular-nums;transition:background .35s}
+#app{max-width:520px;margin:0 auto;padding:calc(12px + env(safe-area-inset-top)) 18px calc(36px + env(safe-area-inset-bottom));min-height:100vh}
+#app.pl{color:#16140f;--ink:#16140f;--ln:#16140f1f;--mut:#16140f99;--bd:#16140f}.pl .fs{--ink:#f3f0ea;--ln:#ffffff14}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
+.tp{display:flex;align-items:center;justify-content:space-between;padding-bottom:12px;margin-bottom:14px}
+.tp b{font-size:20px;font-weight:900;letter-spacing:-.4px}
+.tp div{display:flex;gap:4px}
+.tp button{padding:5px 12px;font-size:14px;color:var(--mut);border-radius:99px}
+.tp .on{background:var(--ac);color:#1b1c1e}
+.wk{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.wk button{position:relative;height:70px;border:2px solid var(--bd);overflow:hidden;border-radius:12px;display:flex;align-items:flex-start;justify-content:center;padding-top:6px;transition:transform .15s,box-shadow .15s}
+.wk i{position:absolute;bottom:0;left:0;right:0}
+.wk span{position:relative;font-weight:900;font-size:18px}
+.wk .on{transform:translateY(-4px);box-shadow:0 4px 0 #000;border-color:var(--dc)}.wk .on span{color:#1b1c1e}.wk .on.td::after{background:#1b1c1e}
+.wk .td::after{content:"";position:absolute;top:34px;left:50%;margin-left:-3px;width:6px;height:6px;border-radius:50%;background:var(--ink)}
+.hero{position:relative;background:var(--dc);color:var(--hi);border:2px solid var(--hi);border-radius:24px;padding:18px 16px 16px;margin-top:18px;box-shadow:6px 6px 0 #000;overflow:hidden}
+.num{position:absolute;left:10px;top:-8px;font-size:150px;font-weight:900;line-height:1;color:transparent;-webkit-text-stroke:2px var(--hi);opacity:.3;pointer-events:none}
+.hero small{position:relative;font-weight:800;font-size:13px}
+.hero h1{position:relative;margin:0;font-size:40px;line-height:1.1;font-weight:900;letter-spacing:-1px}
+.hero h2{position:relative;margin:0 0 10px;font-size:22px;font-weight:800}
+.chips span{display:inline-block;border:1.5px solid var(--hi);border-radius:99px;padding:3px 12px;font-size:13px;font-weight:700;margin-left:6px}
+.fs{background-color:var(--pn);background-image:linear-gradient(var(--ln) 1px,transparent 1px),linear-gradient(90deg,var(--ln) 1px,transparent 1px);background-size:20px 20px;border:2px solid var(--bd);border-radius:18px;padding:6px}
+.fs svg{display:block;width:100%;height:100%}
+.fs svg path,.fs svg line{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.sh{stroke:var(--shirt)}.sk{stroke:var(--skin)}.skf{fill:var(--skin)}.hrf{fill:var(--hr)}
+.bw{stroke:var(--pn)}.bo{stroke:var(--ac)}.fl{stroke:var(--ink)}.bar{stroke:var(--mut)}.sdw{fill:#000;opacity:.35}.anc{fill:var(--ink)}.hnd{fill:var(--ac);stroke:var(--ink);stroke-width:2}
+.hero .fs{border-color:var(--hi);margin:14px 0}
+.hf{height:250px}
+.start{width:100%;display:flex;justify-content:space-between;align-items:center;background:var(--ac);color:#1b1c1e;padding:17px 20px;border-radius:16px;font-size:19px;font-weight:900;box-shadow:5px 5px 0 #000;transition:transform .1s,box-shadow .1s}
+.start:active{transform:translate(4px,4px);box-shadow:1px 1px 0 #000}
+.start b{color:#1b1c1e;font-size:22px}
+.hero .start{background:var(--hi);color:#fff;box-shadow:none}.hero .start b{color:var(--dc)}
+.ex{list-style:none;margin:24px 0 0;padding:0}
+.ex li{display:flex;align-items:center;gap:14px;padding:10px 0;border-top:1px solid var(--ln)}
+.th{position:relative;flex:none;width:70px;height:70px;border:2px solid var(--bd);background:var(--pn);border-radius:16px;padding:2px;overflow:hidden}
+.th svg{display:block;width:100%;height:100%}
+.th svg .fl,.th svg .sdw{display:none}
+.th svg path,.th svg line{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.th i{position:absolute;top:3px;right:6px;font-style:normal;font-size:11px;font-weight:900;color:var(--ac)}
+.ex li div:nth-child(2){flex:1;min-width:0}.ex b{display:block;font-size:16px}.ex small{color:var(--mut);font-size:12.5px}
+.ex em{font-style:normal;font-weight:800;font-size:13px;text-align:left;white-space:nowrap}
+.sum{margin:18px 0 0;padding-top:12px;border-top:2px solid var(--bd);color:var(--mut);font-size:14px}
+.ph{display:flex;align-items:center;margin-bottom:14px}
+.q{flex:none;width:42px;height:42px;border:2px solid #16140f;border-radius:50%;font-size:16px;font-weight:900}
+.segs{flex:1;display:flex;gap:4px;margin:0 12px}.segs i{flex:1;height:7px;border-radius:4px;background:#16140f33}.segs .f{background:#16140f}.segs .c{background:#fff;box-shadow:0 0 0 2px #16140f inset}
+.cn{font-size:28px;font-weight:900}
+.pf{height:320px;box-shadow:6px 6px 0 #16140f}
+.pn{font-size:32px;font-weight:900;margin:18px 0 0;letter-spacing:-.6px;line-height:1.2}
+.pt{margin:4px 0 12px;opacity:.75;min-height:22px}
+.meta{display:flex;justify-content:space-between;align-items:center}
+.rep{font-size:40px;font-weight:900;background:#16140f;color:var(--dc);padding:0 16px;border-radius:14px;line-height:1.4}
+.sn{font-weight:800;font-size:17px}
+.sq{display:flex;gap:8px;margin:14px 0 18px}
+.sq s{flex:1;height:14px;border:2px solid #16140f;border-radius:8px;transition:background .2s;text-decoration:none}.sq .f{background:#16140f}
+.pl .start{background:#16140f;color:#fff;box-shadow:5px 5px 0 #16140f44}.pl .start b{color:var(--dc)}
+.lnk{display:block;margin:14px auto 0;font-size:14px;text-decoration:underline;opacity:.7}
+.rest{position:fixed;inset:0;background:#1b1c1e;color:#fff;z-index:9;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
+.rg{position:relative;width:250px;height:250px}.rg svg{width:100%;height:100%}
+.rg b{position:absolute;inset:0;display:grid;place-items:center;font-size:100px;font-weight:900;color:var(--dc)}
+.rest small{font-size:18px;font-weight:800;opacity:.7}
+.rest div:last-child{display:flex;gap:10px;margin-top:18px}.rest button{border:2px solid #fff;border-radius:14px;padding:13px 22px;font-weight:800;color:#fff}.rest .nx{background:var(--dc);border-color:var(--dc);color:#16140f}
+.fin{padding-top:12vh;text-align:center}
+.stamp{display:inline-block;border:6px solid #16140f;color:#16140f;font-size:48px;font-weight:900;padding:6px 28px;border-radius:14px;transform:rotate(-7deg);animation:stp .5s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes stp{from{transform:rotate(-7deg) scale(2.6);opacity:0}to{transform:rotate(-7deg) scale(1);opacity:1}}
+.fin h1{font-size:36px;margin:28px 0 4px}.fin p{margin:0 0 28px;opacity:.75}
+.cf i{position:fixed;top:-20px;width:10px;height:16px;border-radius:2px;animation:fall 2s ease-in forwards;z-index:8}
+@keyframes fall{to{transform:translateY(110vh) rotate(600deg)}}
+.tips{margin:0;padding:0;list-style:none}.tips li{padding:16px 0;border-top:1px solid var(--ln)}.tips b{font-size:19px;color:var(--ac)}.tips p{margin:6px 0 0;line-height:1.9;font-size:14.5px}
+.rs{display:block;margin:22px auto 0;color:var(--mut);font-size:13px;text-decoration:underline}
+.lv{display:flex;gap:8px;margin-top:14px}
+.lv button{flex:1;border:2px solid var(--bd);border-radius:14px;padding:8px 4px;font-weight:800;font-size:15px;display:flex;flex-direction:column;align-items:center;gap:2px;transition:.15s}
+.lv u{text-decoration:none;font-size:11px;letter-spacing:2px;color:var(--ac)}
+.lv .on{background:var(--ac);border-color:var(--ac);color:#1b1c1e}.lv .on u{color:#1b1c1e}
+.lvd{margin:8px 2px 0;color:var(--mut);font-size:13px}
+.s3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:6px}
+.mc{background:var(--pn);border:1px solid var(--bd);border-radius:18px;padding:12px}
+.mc small{color:var(--mut);font-size:12px}.mc b{display:block;font-size:30px;font-weight:900;color:var(--ac)}
+.hl{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:18px;text-align:center;color:var(--mut);font-size:12px}
+.hm{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:6px 0 10px}
+.hm i{aspect-ratio:1;border-radius:9px;background:var(--pn);border:1px solid var(--bd)}
+.hm .t{outline:2px solid var(--ink);outline-offset:2px}
+.leg{display:flex;align-items:center;gap:6px;color:var(--mut);font-size:12px;justify-content:center}
+.leg i{width:14px;height:14px;border-radius:4px;background:var(--ac)}
+.log{list-style:none;margin:18px 0 0;padding:0}
+.log li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-top:1px solid var(--ln)}
+.log b{display:block;font-size:15px}.log small{color:var(--mut);font-size:12px}.log em{font-style:normal;font-size:12px;font-weight:800;color:var(--ac);text-align:left}
+.fld{display:block;margin:16px 0 0}.fld span{display:block;color:var(--mut);font-size:13px;margin-bottom:6px}
+.fld input{width:100%;font:inherit;font-size:30px;font-weight:900;padding:12px 16px;background:var(--pn);border:2px solid var(--bd);border-radius:16px;color:var(--ink);outline:0;text-align:right}
+.fld input:focus{border-color:var(--ac)}
+.s2{margin-top:10px}
+.log .vt{color:var(--ac);font-weight:700;margin-top:2px}
+.log li>div{flex:1;min-width:0}
+.ed{flex:none;width:36px;height:36px;border:1.5px solid var(--bd);border-radius:50%;color:var(--ac);font-size:14px}
+.wd{padding:22px 0 0}.wd small{color:var(--mut);font-size:13px}
+.wd h1{margin:0;font-size:68px;line-height:1.05;font-weight:900;letter-spacing:-2px}
+.sec2{display:flex;justify-content:space-between;align-items:baseline;margin:18px 0 10px}.sec2 b{font-size:16px}.sec2 small{color:var(--mut);font-size:12px}
+.pg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pg button{position:relative;text-align:right;border:2px solid var(--bd);border-radius:16px;padding:12px 12px 10px;display:flex;flex-direction:column;gap:2px;transition:background .15s}
+.pg b{font-size:15px;margin-top:6px}.pg small{color:var(--mut);font-size:12px}
+.pg .on{background:var(--ac);border-color:var(--ac);color:#1b1c1e}.pg .on small{color:#1b1c1e99}
+.pg em{position:absolute;top:7px;left:9px;font-style:normal;font-size:10px;font-weight:800;color:var(--ac);border:1px solid var(--ac);border-radius:99px;padding:0 7px}
+.pg .on em{color:#1b1c1e;border-color:#1b1c1e}
+.dn2{margin:6px 0 0;color:var(--ac);font-weight:800;font-size:14px}
+.wk u{position:absolute;bottom:3px;left:0;right:0;text-align:center;font-size:12px;font-weight:900;text-decoration:none;color:#1b1c1e;z-index:1}
+.wk .on u{color:var(--dc)}
+.pg s{text-decoration:none;color:var(--ac);font-size:11px;font-weight:800;margin-top:3px}
+.pg .on s{color:#1b1c1e}.pg .dn b{opacity:.6}.pg .dn.on b{opacity:1}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+var $=function(s){return document.querySelector(s)};
+var fa=function(n){return String(n).replace(/\d/g,function(d){return"۰۱۲۳۴۵۶۷۸۹"[d]})};
+/* ===== موتور آدمک: اسکلت واقعی با IK (طول اعضا همیشه ثابت، پا روی زمین، دست روی میله) ===== */
+var Ln={t:62,a:34,f:32,th:52,sh:50,hd:21},FL=214;
+var rad=function(a){return a*Math.PI/180};
+function ik(a,t,l1,l2,s){
+ var dx=t[0]-a[0],dy=t[1]-a[1],d=Math.max(2.5,Math.min(Math.hypot(dx,dy),l1+l2-.1)),g=Math.atan2(dy,dx);
+ var c=Math.acos(Math.max(-1,Math.min(1,(l1*l1+d*d-l2*l2)/(2*l1*d)))),h=g+s*c;
+ return[[a[0]+l1*Math.cos(h),a[1]+l1*Math.sin(h)],[a[0]+d*Math.cos(g),a[1]+d*Math.sin(g)]];
+}
+var S0={P:[110,112],W:[4,66,1],F:[110,214]};
+var Z=function(o){return Object.assign({},S0,o)};
+var M={
+squat:{A:Z({W:[16,6,1]}),B:Z({P:[86,152],t:40,W:[18,10,1]}),o:{b:"F",toe:1}},
+hinge:{A:Z({}),B:Z({P:[84,116],t:75,h:-35,W:[4,62,1]}),o:{b:"F",toe:1}},
+calf:{A:Z({}),B:Z({P:[110,101]}),o:{toe:1}},
+curl:{A:Z({}),B:Z({W:[20,10,1]}),o:{b:"F",toe:1}},
+press:{A:Z({W:[14,16,1]}),B:Z({W:[66,14,1]}),o:{b:[6,66],toe:1}},
+ohp:{A:Z({W:[16,4,1]}),B:Z({W:[8,-64,1]}),o:{b:"F",toe:1}},
+tri:{A:Z({W:[-8,-8,1]}),B:Z({W:[6,-64,1]}),o:{b:"F",toe:1}},
+row:{A:Z({t:10,W:[60,22,1]}),B:Z({t:10,W:[14,26,1]}),o:{b:[198,74],toe:1}},
+lat:{A:Z({W:[12,-64,1]}),B:Z({W:[20,10,1]}),o:{b:[128,6],toe:1}},
+push:{A:{P:[113,173],t:66,h:-8,W:[170,214],F:[20,214],as:1},B:{P:[121,201],t:83,h:-10,W:[172,214],F:[20,214],as:1},o:{b:"back"}},
+plank:{A:{P:[120.5,196.6],t:80,h:-8,W:[208,214],F:[20,214],as:1},B:{P:[121,195],t:79,h:-8,W:[208,214],F:[20,214],as:1},o:{}},
+crunch:{A:{P:[120,200],t:-94,W:[-10,-14,1],F:[162,214]},B:{P:[120,200],t:-62,h:-25,W:[-10,-16,1],F:[162,214]},o:{b:[6,150]}},
+bridge:{A:{P:[120,200],t:-94,W:[122,210],F:[160,214]},B:{P:[112,172],t:-120,W:[122,210],F:[160,214]},o:{}},
+legr:{A:{P:[120,200],t:-94,W:[122,210],F:[0,100,3]},B:{P:[120,200],t:-94,W:[122,210],F:[-88,100,3]},o:{}},
+pull:{A:{P:[110,166],W:[112,40],F:[100,74,3],as:-1},B:{P:[112,124],h:25,W:[112,40],F:[100,74,3],as:-1},o:{bar:1}},
+hang:{A:{P:[110,166],W:[112,40],F:[95,98,3],as:-1},B:{P:[110,168],t:3,W:[112,40],F:[95,98,3],as:-1},o:{bar:1}},
+kneeup:{A:{P:[110,166],W:[112,40],F:[100,72,3],as:-1},B:{P:[110,166],W:[112,40],F:[50,62,3],as:-1},o:{bar:1}},
+raise:{A:Z({}),B:Z({W:[62,4,1]}),o:{b:"F",toe:1}},
+lunge:{A:Z({P:[109,118],W:[4,66,1],F:[140,214],F2:[78,214]}),B:Z({P:[109,160],W:[4,66,1],F:[140,214],F2:[78,214]}),o:{b:"F",toe:1}},
+flylo:{A:Z({W:[10,60,1]}),B:Z({W:[56,-4,1]}),o:{b:"F",toe:1}},
+flyhi:{A:Z({W:[10,-30,1]}),B:Z({W:[50,44,1]}),o:{b:[24,2],toe:1}},
+pullover:{A:Z({W:[10,-64,1]}),B:Z({W:[46,46,1]}),o:{b:[150,2],toe:1}},
+upright:{A:Z({as:-1}),B:Z({W:[14,-4,1],as:-1}),o:{b:"F",toe:1}},
+shrug:{A:Z({}),B:Z({W:[4,56,1]}),o:{b:"F",toe:1}},
+pushhi:{A:{P:[120.7,157.8],t:81,h:-8,W:[182,214],F:[20,174],as:1},B:{P:[121.5,184],t:95.6,h:-10,W:[176,214],F:[20,174],as:1},o:{b:"back",box:1}},
+walk:{A:Z({P:[110,113],W:[14,52,1],W2:[-10,50,1],F:[130,214],F2:[90,208]}),B:Z({P:[110,113],W:[-10,50,1],W2:[14,52,1],F:[90,208],F2:[130,214]}),o:{toe:1}},
+stretch:{A:Z({W:[4,-64,1]}),B:Z({P:[106,112],t:14,h:6,W:[34,-52,1]}),o:{toe:1}}
+};
+function draw(k,u){
+ var m=M[k],A=m.A,B=m.B,o=m.o;
+ var v=function(n){var a=A[n],b=B[n]===undefined?a:B[n];if(a===undefined){if(typeof b=="number")a=0;else return b}return a.length?a.map(function(x,i){return i<2?x+(b[i]-x)*u:x}):a+(b-a)*u};
+ var P=v("P"),t=rad(v("t")||0),h=rad(v("h")||0),as=v("as")||1;
+ var N=[P[0]+Ln.t*Math.sin(t),P[1]-Ln.t*Math.cos(t)],H=[N[0]+Ln.hd*Math.sin(t+h),N[1]-Ln.hd*Math.cos(t+h)];
+ var tg=function(q,off){if(q[2]==1)return[N[0]+q[0]+off,N[1]+q[1]];if(q[2]==3){var a=rad(q[0]);return[P[0]+q[1]*Math.cos(a)+off,P[1]+q[1]*Math.sin(a)]}return[q[0]+off,q[1]]};
+ var W=v("W"),F=v("F"),W2=v("W2")||tg(W,-5),F2=v("F2")||tg(F,-9);
+ if(v("W2"))W2=tg(W2,0);if(v("F2"))F2=tg(F2,0);
+ var arm=ik(N,tg(W,0),Ln.a,Ln.f,as),arm2=ik(N,W2,Ln.a,Ln.f,as),leg=ik(P,tg(F,0),Ln.th,Ln.sh,-1),leg2=ik(P,F2,Ln.th,Ln.sh,-1);
+ var r=function(p){return p[0].toFixed(1)+","+p[1].toFixed(1)};
+ var sg=function(a,b,c,w){return'<path class="'+c+'" stroke-width="'+w+'" d="M'+r(a)+'L'+r(b)+'"/>'};
+ var lg=function(L){var s=sg(P,L[0],"sh",16)+sg(L[0],L[1],"sk",11);if(o.toe)s+=sg(L[1],[L[1][0]+14,FL],"sh",7);return s};
+ var ar=function(A_){return sg(N,A_[0],"sh",12)+sg(A_[0],A_[1],"sk",9)};
+ var s='<svg viewBox="0 '+(o.bar?0:-30)+' 240 '+(o.bar?300:270)+'">';
+ if(o.bar)s+=sg([70,40],[154,40],"bar",7);else s+='<path class="fl" stroke-width="3" d="M8 '+FL+'H232"/><ellipse class="sdw" cx="'+(leg[1][0]+8)+'" cy="'+(FL+3)+'" rx="46" ry="5"/>';
+ if(o.box)s+=sg([22,184],[22,212],"bar",36);
+ if(Array.isArray(o.b))s+='<circle class="anc" cx="'+o.b[0]+'" cy="'+o.b[1]+'" r="6"/>';
+ s+='<g opacity=".5">'+lg(leg2)+ar(arm2)+'</g>';
+ s+=sg(P,N,"sh",26)+'<circle class="hrf" cx="'+(H[0]-3).toFixed(1)+'" cy="'+(H[1]-3).toFixed(1)+'" r="13"/><circle class="skf" cx="'+(H[0]+1).toFixed(1)+'" cy="'+(H[1]+1).toFixed(1)+'" r="11.5"/>';
+ s+=lg(leg)+ar(arm);
+ var hp=arm[1],bp=null;
+ if(o.b=="F")bp=[leg[1],hp];else if(o.b=="back")bp=[hp,[N[0]-12,N[1]-14],hp];else if(o.b)bp=[o.b,hp];
+ if(bp){var d="M"+bp.map(r).join("L");s+='<path class="bw" stroke-width="11" d="'+d+'"/><path class="bo" stroke-width="6" d="'+d+'"/>'}
+ if(o.b)s+='<circle class="hnd" cx="'+hp[0].toFixed(1)+'" cy="'+hp[1].toFixed(1)+'" r="6"/>';
+ if(o.bar)s+='<circle class="hnd" cx="'+hp[0].toFixed(1)+'" cy="'+hp[1].toFixed(1)+'" r="5"/>';
+ return s+'</svg>';
+}
+var sm=function(x){return x*x*(3-2*x)};
+function wave(){var x=(Date.now()%3600)/3600;return x<.4?sm(x/.4):x<.5?1:x<.9?1-sm((x-.5)/.4):0}
+
+function ghost(k,u){return draw(k,u).replace(/^<svg[^>]*>/,"").replace(/<\/svg>$/,"").replace(/<(path|circle|ellipse) class="(bw|bo|hnd|fl|sdw|bar|anc)"[^>]*\/>/g,"")}
+function scene(k,u){return draw(k,u).replace(/<svg[^>]*>/,function(m){return m+'<g opacity=".13">'+ghost(k,0)+ghost(k,1)+'</g>'})}
+/* ===== برنامه: استقامت و حجم عضلانی با کش و بارفیکس ===== */
+var WU=["گرم کردن","stretch",1,"۵ دقیقه","چرخش شانه، باز کردن کش، اسکوات بدون وزن",0];
+var DN=["شنبه","یکشنبه","دوشنبه","سه‌شنبه","چهارشنبه","پنجشنبه","جمعه"];
+var D=[
+{l:"ش",t:"بازو و شکم",m:"سبک و پمپ‌دار",min:"۴۰ دقیقه",x:[WU,
+["جلو بازو با کش","curl",4,"۱۲","آرنج‌ها ثابت کنار بدن",60],
+["جلو بازو چکشی","curl",3,"۱۲","کف دست‌ها رو به بدن",60],
+["پشت بازو با کش بالای سر","tri",4,"۱۲","آرنج‌ها کنار سر ثابت",60],
+["کرانچ با کش","crunch",3,"۱۵","موقع جمع کردن بازدم کن",60],
+["بالا آوردن پا","legr",3,"۱۲","کمر به زمین چسبیده",60],
+["پلانک","plank",3,"۴۵ ثانیه","بدن صاف مثل تخته",60]]},
+{l:"ی",t:"زیر بغل و پشت",m:"بارفیکس و کش",min:"۴۵ دقیقه",x:[WU,
+["بارفیکس دست‌برعکس","pull",4,"۶–۱۰ تکرار","۳ ثانیه پایین بیا. نرفت، با کش کمک بگیر",120],
+["بارفیکس دست‌باز","pull",3,"۵–۸ تکرار","آرنج‌ها را به پهلو بکش",120],
+["لت پول‌داون با کش","lat",4,"۱۲","کش را به میله ببند، آرنج‌ها را پایین بکش",90],
+["پارویی با کش","row",3,"۱۲","یک ثانیه در انتها نگه دار",90],
+["پارویی تک‌دست","row",3,"۱۲ هر طرف","کمر صاف، بدون چرخش تنه",90],
+["پل‌اور با کش","pullover",3,"۱۵","دست‌ها صاف، از بالای سر تا ران",60]]},
+{l:"د",t:"سرشانه و کول",m:"شانه گرد و پهن",min:"۴۰ دقیقه",x:[WU,
+["پرس بالای سر با کش","ohp",4,"۱۰–۱۲","کمر صاف، شکم سفت",90],
+["نشر جانب شانه","raise",5,"۱۵–۲۰","تا ارتفاع شانه، بدون تاب خوردن",60],
+["کشیدن کش به چانه","upright",3,"۱۲–۱۵","آرنج‌ها بالاتر از دست‌ها",60],
+["فیس‌پول با کش","row",4,"۱۵–۲۰","کش را به سمت صورت بکش، آرنج‌ها بالا",60],
+["شراگ با کش","shrug",4,"۱۵–۲۰","شانه‌ها را بالا ببر و یک ثانیه نگه دار",60]]},
+{l:"س",t:"سینه",m:"بالا، وسط و زیر سینه",min:"۴۵ دقیقه",x:[WU,
+["شنا با کوله‌پشتی (وسط سینه)","push",4,"۸–۱۵","بدن صاف مثل تخته",90],
+["شنا با پای بالاتر (بالا سینه)","pushhi",4,"۸–۱۲","پاها را روی صندلی بگذار",90],
+["پرس سینه با کش (وسط سینه)","press",3,"۱۲","کش پشت کمر، حرکت کامل",90],
+["فلای از پایین با کش (بالا سینه)","flylo",3,"۱۲–۱۵","کش زیر پا، دست‌ها از پایین به بالا جمع شوند",60],
+["فلای از بالا با کش (زیر سینه)","flyhi",3,"۱۲–۱۵","کش به بالا بسته، دست‌ها از بالا به جلوی شکم",60]]},
+{l:"چ",t:"پا",m:"قدرت و ثبات",min:"۴۰ دقیقه",x:[WU,
+["اسکوات با کش یا کوله‌پشتی","squat",4,"۱۰–۱۵","۳ ثانیه پایین برو، زانوها به داخل نیایند",120],
+["اسپلیت اسکوات","lunge",3,"۱۰ هر پا","زانوی عقب نزدیک زمین",90],
+["رومانیایی با کش","hinge",4,"۱۲","کمر صاف، لگن به عقب",90],
+["بلند کردن لگن","bridge",3,"۱۵","بالا یک ثانیه نگه دار",60],
+["ساق پا","calf",5,"۲۰","کامل بالا برو",45]]},
+{l:"پ",t:"استراحت و کشش",m:"عضله در استراحت ساخته می‌شود",min:"۱۰ دقیقه",x:[["کشش سینه و شانه","stretch",2,"۳۰ ثانیه","هر طرف",20],["کشش پشت ران","hinge",2,"۳۰ ثانیه","آرام و بدون فشار",20]]},
+{l:"ج",t:"هوازی",m:"ملایم، بدون فشار",min:"۲۰–۳۰ دقیقه",x:[["پیاده‌روی تند یا دویدن آروم","walk",1,"۲۰–۳۰ دقیقه","به اندازه‌ای که بتوانی حرف بزنی",0]]}
+];
+var T=[
+["انتخاب برنامه","هر روز می‌توانی یکی از برنامه‌ها را انتخاب کنی. برنامه‌ی پیشنهادی همان ترتیب هفته است. برنامه‌هایی که این هفته انجام داده‌ای با ✓ مشخص می‌شوند و هر شنبه خودکار پاک می‌شوند، ولی تاریخچه می‌ماند. تمرین وقتی ثبت می‌شود که تیک آخرین ست حرکت آخر را بزنی. اگر روزی خسته‌ای، به جای تمرین سنگین هوازی یا کشش بزن، ولی عضله‌ها را مساوی کار بده."],
+["پیشرفت","وقتی همه‌ی ست‌ها به سقف تکرار رسید، کش را سفت‌تر کن (دوتایی) یا کوله‌پشتی را سنگین‌تر. هر ست را ۱ تا ۲ تکرار مانده به ناتوانی تمام کن و ۳ ثانیه پایین بیاور."],
+["تغذیه برای حجم","حدود ۳۰۰ تا ۵۰۰ کالری بیشتر از نیازت بخور. هدف افزایش وزن حدود ۰٫۲۵ تا ۰٫۵ کیلو در هفته است. هفته‌ای یک بار صبح ناشتا وزن کن و اگر دو هفته ثابت ماند، ۲۰۰ کالری اضافه کن. پروتئین ۱٫۶ تا ۲٫۲ گرم برای هر کیلو وزن. من متخصص تغذیه نیستم، برای عدد دقیق از یک متخصص هم کمک بگیر."],
+["تعداد دفعات","در این برنامه هر عضله هفته‌ای یک بار کار می‌کند، برای همین حجم هر جلسه بالاست. اگر بعد از ۸ هفته پیشرفتت کند شد، یک جلسه‌ی کوتاه وسط هفته برای پشت و بازو اضافه کن."],
+["هوازی","جمعه هوازی ملایم است تا قلب و ریه قوی شوند، ولی وزنت پایین نیاید. اگر وزنت کم شد، مدتش را کم کن یا بیشتر بخور."],
+["پا","پا با کش و کوله‌پشتی سخت سنگین می‌شود. حرکت‌های تک‌پا را جدی بگیر و تکرار و سفتی کش را مرتب بالا ببر."],
+["سطح سختی","روزهایی که انرژی کمی داری «آسان» و وقتی سرحالی «سخت» را انتخاب کن. سخت یک ست و حدود ۲۵ درصد تکرار بیشتر دارد، آسان یک ست و حدود ۲۵ درصد تکرار کمتر و استراحت بیشتر."],
+["ایمنی","اگر درد تیز در مفصل داشتی همان حرکت را قطع کن. کش را قبل از هر بار بررسی کن که ترک نداشته باشد."]];
+var st={d:{}},td=(new Date().getDay()+1)%7,cur=td,pi=0,si=0,cs=0,t0=0,tick=null,ac=null;
+try{st=JSON.parse(localStorage.getItem("bp4")||'{"d":{}}')}catch(e){}
+var sv=function(){try{localStorage.setItem("bp4",JSON.stringify(st))}catch(e){}};
+setInterval(function(){if(tick)tick()},40);
+var sr=function(e){return e[2]>1?fa(e[2])+" ست · "+e[3]:e[3]};
+var sd=function(i,k){return st.d[i]?st.d[i][k]:0};
+var tot=function(k){var a=0;for(var i in st.d)a+=st.d[i][k]||0;return a};
+var n2=function(i){return fa(("0"+i).slice(-2))};
+st.h=st.h||[];st.pl=st.pl||{};function P(d){return st.pl[d]!=null?st.pl[d]:d}
+function wkid(){var n=new Date(),w=(n.getDay()+1)%7,s=new Date(n.getFullYear(),n.getMonth(),n.getDate()-w);return s.getFullYear()+"-"+s.getMonth()+"-"+s.getDate()}
+if(st.wk==null)st.wk=wkid();else if(st.wk!==wkid()){st.d={};st.pl={};st.wk=wkid();sv()}
+var lv=st.lv==null?1:st.lv;
+var DC=["#ffa23a","#ffb870","#ff7a1a","#ff8a2a","#ff6a0d","#ff7f24","#ffb15c"],CF=["#ff7a1a","#ffb870","#f3f0ea","#2a2c2f","#ff6a0d"];
+var LV=["آسان","متوسط","سخت"],LD=["کم‌انرژی یا خسته‌ای؟ ست و تکرار کمتر، استراحت بیشتر","برنامه‌ی معمولی و متعادل","انرژی زیاد داری؟ ست و تکرار بیشتر"],LF=[.75,1,1.25],PD="۰۱۲۳۴۵۶۷۸۹";
+function rp(s){if(lv==1||/دقیقه|٪/.test(s))return s;return s.replace(/[۰-۹]+/g,function(m){var n=0;for(var i=0;i<m.length;i++)n=n*10+PD.indexOf(m[i]);return fa(Math.max(1,Math.round(n*LF[lv])))})}
+function XS(i){return D[i].x.map(function(e){var r=e[5]==null?50:e[5];return[e[0],e[1],e[2]>1?Math.max(1,e[2]+lv-1):e[2],rp(e[3]),e[4],r>0?r+(lv==0?10:0):0]})}
+function mins(i){var x=XS(i);if(x[0][0]!="گرم کردن")return D[i].min;var s=0;x.forEach(function(e){s+=e[0]=="گرم کردن"?300:e[2]*(40+e[5])});return fa(Math.round(s/60)+3)+" دقیقه"}
+function dk(t){var x=new Date(t);return x.getFullYear()+"-"+x.getMonth()+"-"+x.getDate()}
+function fd(t){try{return new Date(t).toLocaleDateString("fa-IR",{weekday:"long",day:"numeric",month:"long"})}catch(e){return new Date(t).toLocaleDateString()}}
+function paint(on){var c=DC[P(cur)];document.documentElement.style.setProperty("--dc",c);document.body.style.background=on?c:"";$("#app").className=on?"pl":""}
+function hdr(on){return'<header class="tp"><b>دفترچه تمرین</b><div>'+[["h","برنامه"],["y","تاریخچه"],["t","راهنما"]].map(function(a){return'<button data-v="'+a[0]+'" class="'+(on==a[0]?"on":"")+'">'+a[1]+'</button>'}).join("")+'</div></header>'}
+function week(){
+ var mx=Math.max.apply(null,D.map(function(_,i){return sd(i,"s")}))||1;
+ return'<div class="wk">'+D.map(function(x,i){var s=sd(i,"s"),on=i==cur;return'<button data-i="'+i+'" class="'+(on?"on ":"")+(i==td?"td":"")+'" style="background:'+(on?DC[P(i)]:"var(--bg)")+'"><i style="height:'+(s?Math.max(14,s/mx*62):0)+'px;background:'+(on?"#1b1c1e":DC[P(i)])+'"></i><span>'+x.l+'</span>'+(st.d[i]?'<u>✓</u>':"")+'</button>'}).join("")+'</div>';
+}
+function home(){
+ paint(0);
+ var pc=P(cur),d=D[pc],x=XS(pc),hk=x[x.length>2?2:0][1],n=Object.keys(st.d).length,dm={};for(var k in st.d)dm[st.d[k].p!=null?st.d[k].p:+k]=+k;
+ $("#app").innerHTML=hdr("h")+week()
+ +'<section class="wd"><small>'+(cur==td?"امروز":"روز انتخابی")+'</small><h1>'+DN[cur]+'</h1>'+(st.d[cur]?'<p class="dn2">✓ این روز انجام شد: '+D[st.d[cur].p!=null?st.d[cur].p:cur].t+'</p>':"")+'</section>'
+ +'<div class="sec2"><b>امروز کدام برنامه؟</b><small>یکی را انتخاب کن</small></div>'
+ +'<div class="pg">'+D.map(function(p,i){return'<button data-p="'+i+'" class="'+(i==pc?"on ":"")+(dm[i]!=null?"dn":"")+'">'+(i==cur?"<em>پیشنهادی</em>":"")+'<b>'+p.t+'</b><small>'+p.m+'</small>'+(dm[i]!=null?'<s>✓ انجام شد · '+DN[dm[i]]+'</s>':"")+'</button>'}).join("")+'</div>'
+ +'<div class="lv">'+LV.map(function(a,i){return'<button data-l="'+i+'" class="'+(i==lv?"on":"")+'"><u>'+"●●●".slice(0,i+1)+"○○○".slice(0,2-i)+'</u>'+a+'</button>'}).join("")+'</div><p class="lvd">'+LD[lv]+'</p>'
+ +'<section class="hero"><div class="num">'+n2(cur+1)+'</div><small>برنامه‌ی انتخابی</small><h1>'+d.t+'</h1><h2>'+d.m+'</h2><div class="chips"><span>⏱ '+mins(pc)+'</span><span>'+fa(x.length)+' حرکت</span><span>'+LV[lv]+'</span>'+(dm[pc]!=null?'<span>✓ این هفته انجام شد</span>':"")+'</div><div class="fs hf" id="hf"></div><button class="start" id="go">شروع تمرین<b>←</b></button></section>'
+ +'<ol class="ex">'+x.map(function(e,i){return'<li><div class="th">'+draw(e[1],.85)+'<i>'+n2(i+1)+'</i></div><div><b>'+e[0]+'</b><small>'+e[4]+'</small></div><em>'+sr(e)+'</em></li>'}).join("")+'</ol>'
+ +'<p class="sum">این هفته: '+fa(n)+' جلسه · '+fa(tot("m"))+' دقیقه · '+fa(tot("s"))+' ست</p>';
+ tick=function(){var h=$("#hf");if(h)h.innerHTML=scene(hk,wave())};
+}
+function hist(){
+ paint(0);tick=null;
+ var H=st.h,dy={},mn=0,sc=0;
+ H.forEach(function(r){var k=dk(r.t);dy[k]=Math.max(dy[k]||0,r.l+1);mn+=r.m;sc+=r.s});
+ var nd=Object.keys(dy).length,now=new Date(),dw=(now.getDay()+1)%7,y=now.getFullYear(),mo=now.getMonth(),dd=now.getDate(),cells="";
+ for(var i=0;i<35;i++){var x=new Date(y,mo,dd-dw-28+i),v=dy[dk(x)]||0;cells+='<i class="'+(i==28+dw?"t":"")+'" style="'+(v?"background:var(--ac);opacity:"+[0,.45,.72,1][v]+";":"")+(x>now&&i!=28+dw?"visibility:hidden":"")+'"></i>'}
+ var w7=H.filter(function(r){return r.t>Date.now()-6048e5}),hs=w7.filter(function(r){return r.hr}),av=hs.length?Math.round(hs.reduce(function(s,r){return s+r.hr},0)/hs.length):0,mxh=0,kc=0;w7.forEach(function(r){mxh=Math.max(mxh,r.hx||0);kc+=r.k||0});
+ $("#app").innerHTML=hdr("y")
+ +'<div class="s3">'+[["روز تمرین",fa(nd)],["دقیقه",fa(mn)],["ست",fa(sc)]].map(function(c){return'<div class="mc"><small>'+c[0]+'</small><b>'+c[1]+'</b></div>'}).join("")+'</div>'
+ +'<p class="lvd">'+(H.length?"شروع از "+fd(H[0].t):"هنوز تمرینی ثبت نشده. بعد از اولین تمرین، اینجا پر می‌شود.")+'</p>'
+ +'<div class="s3 s2">'+[["میانگین ضربان",av?fa(av):"—"],["بیشینه ضربان",mxh?fa(mxh):"—"],["کالری ۷ روز",kc?fa(kc):"—"]].map(function(c){return'<div class="mc"><small>'+c[0]+'</small><b>'+c[1]+'</b></div>'}).join("")+'</div><p class="lvd">ضربان و کالری ۷ روز اخیر، از ساعت</p>'
+ +'<div class="hl">'+D.map(function(d){return"<span>"+d.l+"</span>"}).join("")+'</div><div class="hm">'+cells+'</div>'
+ +'<div class="leg"><span>آسان</span><i style="opacity:.45"></i><span>متوسط</span><i style="opacity:.72"></i><span>سخت</span><i></i></div>'
+ +'<ol class="log">'+(function(){var L=[];for(var j=H.length-1;j>=0&&L.length<10;j--)L.push(j);return L})().map(function(j){var r=H[j],vt=(r.hr?"♥ "+fa(r.hr)+(r.hx?" / "+fa(r.hx):""):"")+(r.k?(r.hr?" · ":"")+fa(r.k)+" کالری":"");return'<li><div><b>'+DN[r.d]+' · '+D[r.p!=null?r.p:r.d].t+'</b><small>'+fd(r.t)+'</small>'+(vt?'<small class="vt">'+vt+'</small>':"")+'</div><em>'+LV[r.l]+' · '+fa(r.s)+' ست · '+fa(r.m)+' دقیقه</em><button class="ed" data-e="'+j+'">♥</button></li>'}).join("")+'</ol>'
+ +(H.length?'<button class="rs" id="rh">پاک کردن تاریخچه</button>':"");
+}
+var vi=0,vb="h";
+function pn(s){s=String(s).replace(/[۰-۹]/g,function(c){return PD.indexOf(c)}).replace(/[٠-٩]/g,function(c){return "٠١٢٣٤٥٦٧٨٩".indexOf(c)});var n=parseInt(s,10);return isNaN(n)?0:n}
+function vit(i,b){
+ vi=i;vb=b;paint(0);tick=null;var r=st.h[i];
+ $("#app").innerHTML='<div class="ph"><button class="q" id="vq">✕</button><b class="cn" style="font-size:20px;margin-right:12px">اطلاعات ساعت</b></div>'
+ +'<p class="lvd" style="margin:16px 2px 4px">'+DN[r.d]+' · '+D[r.p!=null?r.p:r.d].t+' · '+fd(r.t)+'</p>'
+ +[["v1","میانگین ضربان (bpm)",r.hr],["v2","بیشینه ضربان (bpm)",r.hx],["v3","کالری ساعت (kcal)",r.k]].map(function(f){return'<label class="fld"><span>'+f[1]+'</span><input id="'+f[0]+'" inputmode="numeric" autocomplete="off" placeholder="—" value="'+(f[2]?fa(f[2]):"")+'"></label>'}).join("")
+ +'<button class="start" id="vs" style="margin-top:22px">ذخیره<b>✓</b></button><p class="lvd">عددها را از اپ ساعتت (WearFit) بخوان. کالری و ضربان ساعت‌های ارزان تقریبی‌اند و بیشتر برای مقایسه‌ی تمرین‌ها خوبند.</p>';
+}
+function tips(){
+ paint(0);tick=null;
+ $("#app").innerHTML=hdr("t")+'<ol class="tips">'+T.map(function(t){return'<li><b>'+t[0]+'</b><p>'+t[1]+'</p></li>'}).join("")+'</ol><button class="rs" id="rs">شروع هفته جدید (آمار هفته پاک می‌شود، تاریخچه می‌ماند)</button>';
+}
+function step(){
+ paint(1);
+ var ex=XS(P(cur)),e=ex[pi],last=si>=e[2];
+ $("#app").innerHTML='<div class="ph"><button class="q" id="q">✕</button><div class="segs">'+ex.map(function(_,i){return'<i class="'+(i<pi?"f":i==pi?"c":"")+'"></i>'}).join("")+'</div><b class="cn">'+n2(pi+1)+'</b></div>'
+ +'<div class="fs pf" id="pf"></div><h2 class="pn">'+e[0]+'</h2><p class="pt">'+e[4]+'</p>'
+ +'<div class="meta"><span class="rep">'+e[3]+'</span><span class="sn">'+(e[2]>1?"ست "+fa(Math.min(si+1,e[2]))+" از "+fa(e[2]):"")+' · '+LV[lv]+'</span></div>'
+ +'<div class="sq">'+Array.apply(null,Array(e[2])).map(function(_,i){return'<s class="'+(i<si?"f":"")+'"></s>'}).join("")+'</div>'
+ +'<button class="start" id="ok">'+(last?"حرکت بعدی":(pi==ex.length-1&&si==e[2]-1?"آخرین ست انجام شد · پایان تمرین":"ست "+fa(si+1)+" انجام شد"))+'<b>✓</b></button><button class="lnk" id="skp">'+(pi==ex.length-1?"خروج بدون ثبت":"رد کردن این حرکت")+'</button>';
+ tick=function(){var p=$("#pf");if(p)p.innerHTML=scene(e[1],wave())};
+}
+function beep(){try{var o=ac.createOscillator(),g=ac.createGain();o.connect(g);g.connect(ac.destination);o.frequency.value=880;g.gain.value=.15;o.start();o.stop(ac.currentTime+.4)}catch(e){}try{navigator.vibrate&&navigator.vibrate(300)}catch(e){}}
+function rest(s){
+ var left=s,tt=s,o=document.createElement("div");o.className="rest";
+ o.innerHTML='<div class="rg"><svg viewBox="0 0 220 220"><circle cx="110" cy="110" r="100" fill="none" stroke="#ffffff22" stroke-width="12"/><circle id="rc" cx="110" cy="110" r="100" fill="none" stroke="'+DC[P(cur)]+'" stroke-width="12" stroke-linecap="round" stroke-dasharray="628" stroke-dashoffset="0" transform="rotate(-90 110 110)"/></svg><b id="rn">'+fa(left)+'</b></div><small>استراحت</small><div><button id="p15">+۱۵ ثانیه</button><button class="nx" id="sk">ست بعدی</button></div>';
+ document.body.appendChild(o);
+ var iv=setInterval(function(){left--;$("#rn").textContent=fa(Math.max(left,0));$("#rc").setAttribute("stroke-dashoffset",628*(1-Math.max(left,0)/tt));if(left<=0){beep();end()}},1000);
+ function end(){clearInterval(iv);o.remove()}
+ $("#sk").onclick=end;$("#p15").onclick=function(){left+=15;tt+=15};
+}
+function fin(){
+ var m=Math.max(1,Math.round((Date.now()-t0)/60000)),cf="";
+ st.d[cur]={s:cs,m:m,p:P(cur)};st.h.push({t:Date.now(),d:cur,p:P(cur),l:lv,s:cs,m:m});if(st.h.length>600)st.h.shift();sv();tick=null;paint(1);
+ for(var i=0;i<34;i++)cf+='<i style="left:'+(Math.random()*100).toFixed(1)+'%;background:'+CF[i%5]+';animation-delay:'+(Math.random()*.9).toFixed(2)+'s"></i>';
+ $("#app").innerHTML='<div class="cf">'+cf+'</div><div class="fin"><div class="stamp">ثبت شد</div><h1>تمرین تمام شد</h1><p>'+fa(cs)+' ست در '+fa(m)+' دقیقه · '+LV[lv]+'</p><button class="start" id="ve">ثبت ضربان و کالری از ساعت<b>♥</b></button><button class="lnk" id="bk">بدون ثبت، بازگشت</button></div>';
+}
+document.addEventListener("click",function(ev){
+ var t=ev.target.closest("button");if(!t)return;
+ try{ac=ac||new(window.AudioContext||window.webkitAudioContext)()}catch(x){}
+ if(t.dataset.i!=null){cur=+t.dataset.i;home();return}
+ if(t.dataset.p!=null){st.pl[cur]=+t.dataset.p;sv();home();return}
+ if(t.dataset.e!=null){vit(+t.dataset.e,"y");return}
+ if(t.dataset.l!=null){lv=st.lv=+t.dataset.l;sv();home();return}
+ if(t.dataset.v){var v=t.dataset.v;v=="h"?home():v=="y"?hist():tips();window.scrollTo(0,0);return}
+ if(t.id=="go"){pi=0;si=0;cs=0;t0=Date.now();step();window.scrollTo(0,0)}
+ else if(t.id=="q"||t.id=="bk")home();
+ else if(t.id=="ve")vit(st.h.length-1,"h");
+ else if(t.id=="vq")(vb=="y"?hist():home());
+ else if(t.id=="vs"){
+  var r=st.h[vi],ha=pn($("#v1").value),hb=pn($("#v2").value),kk=pn($("#v3").value);
+  if(ha>=30&&ha<=230)r.hr=ha;else delete r.hr;
+  if(hb>=30&&hb<=240)r.hx=hb;else delete r.hx;
+  if(kk>=1&&kk<=3000)r.k=kk;else delete r.k;
+  sv();vb=="y"?hist():home();
+ }
+ else if(t.id=="rs"){if(confirm("آمار این هفته پاک شود؟ تاریخچه می‌ماند.")){st.d={};sv();home()}}
+ else if(t.id=="rh"){if(confirm("کل تاریخچه پاک شود؟")){st.h=[];sv();hist()}}
+ else if(t.id=="skp"){if(pi<XS(P(cur)).length-1){pi++;si=0;step()}else home()}
+ else if(t.id=="ok"){
+  var ex=XS(P(cur)),e=ex[pi],r=e[5];
+  if(si<e[2]){si++;cs++;if(pi==ex.length-1&&si>=e[2]){fin();return}step();if(si<e[2]&&r>0)rest(r)}
+  else if(pi<ex.length-1){pi++;si=0;step()}
+  else fin();
+ }
+});
+home();
+try{if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js")}catch(e){}
+</script>
+</body>
+</html>
